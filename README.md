@@ -1,113 +1,140 @@
-# Lost-and-Found
-Plataforma web de achados e perdidos desenvolvida para a comunidade acadêmica da UBM. Permite cadastrar, pesquisar e gerenciar itens encontrados, além de facilitar solicitações de devolução, promovendo uma experiência mais simples, organizada e eficiente.
-🔎 Lost and Found — Sistema de Achados e Perdidos
+# Lost and Found
 
-Uma plataforma digital para conectar pessoas a objetos perdidos dentro do ambiente acadêmico.
+Sistema web desenvolvido para apoiar a consulta, o cadastro e a localização de objetos achados e perdidos na comunidade acadêmica do Centro Universitário de Barra Mansa (UBM).
 
-📌 Sobre o Projeto
+## Sobre o projeto
 
-O Lost and Found é uma aplicação web desenvolvida como parte da disciplina de Práticas Extensionistas Integradoras III, com o objetivo de modernizar e facilitar o processo de achados e perdidos no ambiente universitário.
+O **Lost and Found** facilita a visualização e o registro de pertences esquecidos ou encontrados nos prédios do campus acadêmico. A interface apresenta filtros por categoria e prédio, listagens com status e tipo de ocorrência, detalhes do item e opção de contato para devolução.
 
-A proposta é oferecer um espaço centralizado onde alunos e membros da comunidade acadêmica possam anunciar objetos encontrados, pesquisar itens perdidos e solicitar a devolução de seus pertences.
+**Aplicação publicada:** https://achadosfac-dgmk7avz.manus.space
 
-A aplicação busca substituir processos informais de comunicação por uma solução organizada, acessível e eficiente, proporcionando mais praticidade, transparência e segurança na recuperação de objetos.
+- **Público-alvo:** Alunos, professores, funcionários e comunidade acadêmica da UBM.
+- **Parceiro extensionista:** Centro Universitário de Barra Mansa (UBM).
 
-🎯 Objetivos
+## Tecnologias
 
-- Centralizar os registros de objetos perdidos e encontrados.
-- Facilitar a localização de objetos por meio de pesquisas e categorias.
-- Permitir a publicação de anúncios com descrições, fotografias e informações sobre o local onde o item foi encontrado.
-- Organizar o processo de solicitação e devolução de objetos.
-- Proporcionar maior controle e gerenciamento por meio de funcionalidades administrativas.
+| Tecnologia | Versão | Finalidade |
+|---|---|---|
+| TypeScript | 5.x | Linguagem principal tipada |
+| React | 18.x | Construção da interface web |
+| Tailwind CSS | 3.x | Estilização e layout |
+| tRPC | 10.x | Comunicação entre interface e serviços |
+| Drizzle ORM | 0.x | Gerenciamento do banco de dados |
+| Node.js | 20.x | Ambiente de execução |
+| Manus / OAuth | Cloud | Hospedagem e autenticação |
 
-⚙️ Funcionalidades
+## Pré-requisitos
 
-👤 Usuários
+- Node.js — https://nodejs.org
+- npm
+- Git — https://git-scm.com
 
-- Cadastro de usuários: criação de contas para membros da comunidade acadêmica.
-- Autenticação: acesso ao sistema utilizando matrícula ou e-mail institucional e senha.
-- Pesquisa de itens: busca de anúncios por palavras-chave.
-- Visualização de anúncios: consulta aos objetos encontrados e suas respectivas informações.
-- Cadastro de itens encontrados: publicação de anúncios com descrição, categoria, localização e data.
-- Solicitação de devolução: possibilidade de solicitar a recuperação de um objeto anunciado.
+Para verificar as versões instaladas:
 
-🛡️ Administração
+```bash
+node --version
+npm --version
+git --version
+```
 
-- Gerenciamento de anúncios: moderação e remoção de publicações.
-- Gerenciamento de usuários: consulta e administração de contas.
-- Controle de solicitações: aprovação ou recusa de solicitações de devolução.
-- Relatórios: consulta de métricas relacionadas aos anúncios e às devoluções.
+## Instalação
 
-🏗️ Modelagem e Arquitetura
+1. Clone o repositório:
 
-O projeto utiliza modelagem UML para representar sua estrutura e o comportamento esperado da aplicação.
+```bash
+git clone [URL_DO_REPOSITORIO]
+cd Lost-and-Found
+```
 
-Foram desenvolvidos três diagramas principais:
+2. Instale as dependências:
 
-1. Diagrama de Classes
+```bash
+npm install
+```
 
-Representa as principais entidades do sistema, seus atributos, métodos e relacionamentos.
+3. Aplique as migrações do banco de dados, quando aplicável:
 
-2. Diagrama de Casos de Uso
+```bash
+npx drizzle-kit push
+```
 
-Apresenta os atores envolvidos e suas respectivas permissões e funcionalidades, destacando as operações realizadas por alunos e administradores.
+## Configuração
 
-3. Diagrama de Sequência
+Copie o arquivo de exemplo:
 
-Representa o fluxo de cadastro e publicação de um item encontrado, demonstrando a comunicação entre as seguintes camadas:
+```bash
+cp .env.example .env
+```
 
-- Tela do Sistema
-- AnuncioController
-- AnuncioService
-- Banco de Dados
+Configure as variáveis de ambiente:
 
-A modelagem busca manter consistência entre as entidades, funcionalidades e fluxos de execução da aplicação.
+| Variável | Obrigatória | Descrição |
+|---|---|---|
+| `DATABASE_URL` | Sim | Conexão com o banco de dados |
+| `MANUS_PROJECT_ID` | Sim | Identificador do projeto Manus |
+| `MANUS_JWT_SECRET` | Sim | Segredo de autenticação |
+| `MANUS_OAUTH_API_URL` | Sim | URL do provedor OAuth |
 
-💻 Tecnologias
+**Importante:** Preencha os valores de acordo com o ambiente de execução. Não compartilhe senhas ou chaves secretas no GitHub.
 
-As tecnologias selecionadas para o desenvolvimento do projeto são:
+## Como executar
 
-Tecnologia| Aplicação
-React| Desenvolvimento da interface e componentes
-JavaScript| Linguagem de programação
-HTML5| Estruturação das páginas
-CSS3| Estilização e responsividade
-MySQL 8.0| Gerenciamento do banco de dados
-Lovable| Apoio à prototipação da interface
-Visual Studio Code| Ambiente de desenvolvimento
+Para iniciar a aplicação em ambiente de desenvolvimento:
 
-📋 Organização do Desenvolvimento
+```bash
+npm run dev
+```
 
-O desenvolvimento foi estruturado por meio de um backlog de produto, utilizando histórias de usuário, critérios de aceitação e priorização MoSCoW.
+O endereço local será apresentado no terminal.
 
-As funcionalidades foram classificadas em:
+## Exemplo de uso
 
-- Must Have: funcionalidades essenciais, como autenticação, cadastro, pesquisa e solicitação de devolução.
-- Should Have: funcionalidades importantes, como moderação administrativa e desempenho da pesquisa.
-- Could Have: funcionalidades complementares, como relatórios administrativos.
+1. **Início e busca:** permite selecionar categorias como Caneta, Caderno, Livro, Mochila, Documento, Eletrônico, Chaves e Outros.
+2. **Filtros:** permite filtrar os itens por prédio e tipo de ocorrência (Perdidos ou Achados).
+3. **Consulta de itens:** apresenta descrição, localização, data e autor da publicação.
+4. **Contato para devolução:** disponibiliza informações do autor e opção de contato para facilitar a devolução do objeto.
 
-Também foi estabelecida uma proposta de requisito não funcional para que pesquisas sejam realizadas em até 2 segundos, considerando até 500 anúncios de teste, em pelo menos 95 de 100 tentativas. Essa métrica ainda depende de validação.
+## Testes
 
-🚀 Impacto Esperado
+Para executar os testes:
 
-O Lost and Found pretende contribuir para a melhoria da experiência dos estudantes e demais membros da comunidade acadêmica, tornando o processo de recuperação de objetos mais simples e organizado.
+```bash
+npm test
+```
 
-Além da solução tecnológica, o projeto busca incentivar a colaboração entre os usuários, reduzir a perda definitiva de pertences e promover uma cultura de responsabilidade coletiva dentro da instituição.
+A validação também pode ser realizada pela execução local e navegação pelas telas da aplicação.
 
-👥 Equipe de Desenvolvimento
+## Estrutura do projeto
 
-Projeto desenvolvido por estudantes do curso de Engenharia de Software:
+```text
+Lost-and-Found/
+├── client/             # Interface web
+├── server/             # Servidor e procedimentos tRPC
+├── drizzle/            # Esquema e migrações do banco
+├── docs/               # Documentação do projeto
+│   └── manual-tecnico-parcial.md
+├── .env.example        # Modelo de variáveis
+└── README.md           # Documentação principal
+```
 
-- João Alixandre Vigorito
-- Gustavo Almeida
-- Bernardo Ezequiel
-- Daniel Marques
+## Documentação complementar
 
-Instituição: Centro Universitário de Barra Mansa (UBM)
+- [Manual Técnico Parcial](docs/manual-tecnico-parcial.md)
+- [Aplicação publicada](https://achadosfac-dgmk7avz.manus.space)
+
+## Equipe
+
+| Integrante | Papel |
+|---|---|
+| João Alixandre Vigorito | Desenvolvimento / Coordenação |
+| Gustavo Almeida | Desenvolvimento Frontend / Interface |
+| Bernardo Ezequiel | Desenvolvimento / Banco de Dados |
+| Daniel Marques | Desenvolvimento / Documentação |
+
+## Licença
+
+Este projeto utiliza a licença MIT.
 
 ---
 
-<p align="center">
-  <strong>Lost and Found</strong><br>
-  Conectando pessoas aos seus objetos perdidos.
-</p>
+Projeto desenvolvido na disciplina **Práticas Extensionistas Integradoras III — Engenharia de Software**, UBM, 2026.
